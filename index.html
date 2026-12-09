@@ -394,6 +394,53 @@
       setTimeout(() => { s.style.transform = "translate(-50%, -65px)"; s.style.opacity = "0"; }, 20);
       setTimeout(() => s.remove(), 1100);
     });
-  </script>
+  <script>
+  // 1. إضافة زرار العودة للموقع الأساسي في آخر الصفحة تلقائياً
+  const footerEl = document.querySelector('footer');
+  if (footerEl) {
+    const backBtn = document.createElement('a');
+    backBtn.href = "https://github.io";
+    backBtn.innerText = "🔙 العودة للصفحة الرئيسية 👑";
+    backBtn.style.cssText = "display:inline-block; margin-top:20px; background:rgba(255,255,255,0.12); color:var(--accent); text-decoration:none; padding:9px 22px; border-radius:50px; border:1px solid var(--border-soft); font-size:0.9rem; font-weight:600;";
+    footerEl.parentNode.insertBefore(backBtn, footerEl);
+  }
+
+  // 2. ربط خانة الأمنية بإيميلك في الخفاء دون تغيير شكل الزرار
+  window.sendWish = function() {
+    const inp = document.getElementById('wishInput');
+    const reply = document.getElementById('wish-reply');
+    const wishText = inp.value.trim();
+    if (!wishText) return;
+
+    // إطلاق الشهب في السماء
+    for (let i = 0; i < 3; i++) {
+      shootingStars.push({
+        x: Math.random() * bgCanvas.width * 0.8 + 150,
+        y: Math.random() * 200,
+        vx: 8 + Math.random() * 4,
+        vy: 4 + Math.random() * 2,
+        life: 1
+      });
+    }
+
+    // إرسال الأمنية لإيميلك في الخلفية
+    fetch("https://formsubmit.co", {
+      method: "POST",
+      headers: { 
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: "🌠 أمنية جديدة من موقع سماء ميلادك!",
+        الأمنية: wishText,
+        الوقت: new Date().toLocaleString('ar-EG')
+      })
+    }).catch(() => {});
+
+    reply.innerText = `✨ وصلت أمنيتك "${wishText}" للسماء.. يا رب تتحقق كلها 🌙💜`;
+    inp.value = '';
+  };
+</script>
+
 </body>
 </html>
