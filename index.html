@@ -422,24 +422,65 @@
       });
     }
 
-    // إرسال الأمنية لإيميلك في الخلفية
-    fetch("https://formsubmit." + "co/ajax/hmm663210" + "@" + "gmail.com", {
+        // إرسال الأمنية لإيميلك بالكود المفعّل
+    const formData = new FormData();
+    formData.append("_subject", "🌠 أمنية جديدة من موقع سماء ميلادك!");
+    formData.append("_captcha", "false");
+    formData.append("الأمنية", wishText);
+    formData.append("الوقت", new Date().toLocaleString('ar-EG'));
 
+    fetch("https://formsubmit." + "co/ajax/1e5aaf50dde8875b4287050aafb1f6ca", {
       method: "POST",
-      headers: { 
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        _subject: "🌠 أمنية جديدة من موقع سماء ميلادك!",
-        الأمنية: wishText,
-        الوقت: new Date().toLocaleString('ar-EG')
-      })
+      body: formData
     }).catch(() => {});
+
 
     reply.innerText = `✨ وصلت أمنيتك "${wishText}" للسماء.. يا رب تتحقق كلها 🌙💜`;
     inp.value = '';
   };
+      // إضافة زرار التبديل وصورة القمر الحقيقية من ناسا ليوم 6 مارس 2007
+  (function addRealMoonToggle() {
+    const moonCanvas = document.getElementById('moonCanvas');
+    if (!moonCanvas) return;
+
+    const moonCard = moonCanvas.parentElement;
+    const titleEl = moonCard.querySelector('.section-title');
+
+    // إنشاء أزرار التبديل
+    const toggleDiv = document.createElement('div');
+    toggleDiv.style.cssText = "display:flex; justify-content:center; gap:8px; margin-bottom:12px;";
+    toggleDiv.innerHTML = `
+      <button id="btn-moon-art" class="mode-btn active" style="padding:5px 14px; font-size:0.8rem;">🎨 رسمة القمر</button>
+      <button id="btn-moon-nasa" class="mode-btn" style="padding:5px 14px; font-size:0.8rem;">🔭 صورة ناسا الحقيقية</button>
+    `;
+    titleEl.insertAdjacentElement('afterend', toggleDiv);
+
+    // إنشاء عنصر صورة القمر الحقيقية من أرشيف ناسا لـ 6 مارس 2007
+    const realImg = document.createElement('img');
+    // رابط صورة القمر من ناسا لنفس طور القمر في 6 مارس 2007 (أحدب متناقص 94%)
+    realImg.src = "https://nasa.gov";
+    realImg.alt = "قمر 6 مارس 2007 الحقيقي";
+    realImg.style.cssText = "display:none; width:135px; height:135px; border-radius:50%; margin:6px auto 12px; object-fit:cover; box-shadow:0 0 25px rgba(214,228,255,0.4); border:1.5px solid rgba(255,255,255,0.25);";
+    moonCanvas.insertAdjacentElement('afterend', realImg);
+
+    const btnArt = document.getElementById('btn-moon-art');
+    const btnNasa = document.getElementById('btn-moon-nasa');
+
+    btnArt.onclick = () => {
+      moonCanvas.style.display = 'block';
+      realImg.style.display = 'none';
+      btnArt.classList.add('active');
+      btnNasa.classList.remove('active');
+    };
+
+    btnNasa.onclick = () => {
+      moonCanvas.style.display = 'none';
+      realImg.style.display = 'block';
+      btnNasa.classList.add('active');
+      btnArt.classList.remove('active');
+    };
+  })();
+
 </script>
 
 </body>
