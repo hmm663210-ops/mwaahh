@@ -458,7 +458,7 @@
     // إنشاء عنصر صورة القمر الحقيقية من أرشيف ناسا لـ 6 مارس 2007
     const realImg = document.createElement('img');
     // رابط صورة القمر من ناسا لنفس طور القمر في 6 مارس 2007 (أحدب متناقص 94%)
-    realImg.src = "https://nasa.gov";
+       realImg.src = "https://svs.gsfc." + "nasa.gov/vis/a000000/a005100/a005187/frames/730x730_1x1_30p/moon.4368.jpg";
     realImg.alt = "قمر 6 مارس 2007 الحقيقي";
     realImg.style.cssText = "display:none; width:135px; height:135px; border-radius:50%; margin:6px auto 12px; object-fit:cover; box-shadow:0 0 25px rgba(214,228,255,0.4); border:1.5px solid rgba(255,255,255,0.25);";
     moonCanvas.insertAdjacentElement('afterend', realImg);
